@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Express - Pożyczka Prywatna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a6c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), #0a2540);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+            width: 100%;
+        }
+        
+        .registration-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), #0a2540);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .card-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .loan-highlight {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 1rem 0;
+            font-size: 1.2rem;
+        }
+        
+        .card-body {
+            padding: 2rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            flex: 1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+        }
+        
+        .form-control.error {
+            border-color: var(--secondary);
+        }
+        
+        .error-message {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0a2540);
+            color: white;
+            box-shadow: 0 5px 15px rgba(26, 58, 108, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 58, 108, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #218838);
+            color: white;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .testimonials {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .testimonials h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .testimonial {
+            display: flex;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-content {
+            flex: 1;
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+        
+        .testimonial-stars {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+        
+        .testimonial-text {
+            color: #495057;
+            font-style: italic;
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--secondary);
+        }
+        
+        .loan-calculator {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .calculator-result {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--accent);
+            display: none;
+        }
+        
+        .fee-notice {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .confirmation-section {
+            background: linear-gradient(135deg, var(--primary), #0a2540);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .confirmation-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .arrow-animation {
+            animation: arrowBounce 1.5s infinite;
+        }
+        
+        @keyframes arrowBounce {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <h1>Inscription Express</h1>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> avogodans@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="registration-card">
+                <div class="card-header">
+                    <h2>Rejestracja Pożyczki</h2>
+                    <p>Szybka i bezpieczna pożyczka prywatna</p>
+                    <div class="loan-highlight">
+                        <i class="fas fa-bolt"></i> Pożyczka dostosowana do Twoich potrzeb
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="feature-title">Szybka decyzja</div>
+                            <p>Decyzja w 15 minut</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-euro-sign"></i>
+                            </div>
+                            <div class="feature-title">Niskie oprocentowanie</div>
+                            <p>Tylko 3% miesięcznie</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-title">Bezpieczeństwo</div>
+                            <p>Twoje dane są chronione</p>
+                        </div>
+                    </div>
+                    
+                    <form id="registrationForm">
+                        <div class="loan-calculator">
+                            <h3>Dostosuj swoją pożyczkę</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required" for="loanAmount">Kwota pożyczki (zł)</label>
+                                    <input type="number" class="form-control" id="loanAmount" placeholder="Wpisz kwotę pożyczki" min="3000" max="900000" required>
+                                    <small>Dostępne kwoty: od 3 000 zł do 900 000 zł</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required" for="loanDuration">Okres spłaty (miesiące)</label>
+                                    <input type="number" class="form-control" id="loanDuration" placeholder="Wpisz okres spłaty" min="1" max="120" required>
+                                    <small>Okres spłaty: od 1 do 120 miesięcy (10 lat)</small>
+                                </div>
+                            </div>
+                            <div class="calculator-result" id="calculatorResult">
+                                <h4>Szacowana miesięczna rata: <span id="monthlyPayment">0</span> zł</h4>
+                                <p>Przy oprocentowaniu 3% miesięcznie</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required" for="firstName">Imię</label>
+                                <input type="text" class="form-control" id="firstName" placeholder="Wpisz swoje imię" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required" for="lastName">Nazwisko</label>
+                                <input type="text" class="form-control" id="lastName" placeholder="Wpisz swoje nazwisko" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required" for="email">Adres e-mail</label>
+                                <input type="email" class="form-control" id="email" placeholder="Wpisz swój e-mail" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required" for="phone">Numer telefonu</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Wpisz swój numer telefonu" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required" for="pesel">PESEL</label>
+                                <input type="text" class="form-control" id="pesel" placeholder="Wpisz swój PESEL" maxlength="11" required>
+                                <div class="error-message" id="peselError">Numer PESEL musi zawierać dokładnie 11 cyfr.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required" for="idNumber">Numer dowodu</label>
+                                <input type="text" class="form-control" id="idNumber" placeholder="Wpisz numer dowodu" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required" for="address">Adres zamieszkania</label>
+                            <input type="text" class="form-control" id="address" placeholder="Wpisz swój adres zamieszkania" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required" for="purpose">Cel pożyczki</label>
+                            <select class="form-control" id="purpose" required>
+                                <option value="">Wybierz cel pożyczki</option>
+                                <option value="needs">Potrzeby bieżące</option>
+                                <option value="car">Zakup samochodu</option>
+                                <option value="renovation">Remont mieszkania</option>
+                                <option value="holiday">Wakacje</option>
+                                <option value="debt">Spłata innych zobowiązań</option>
+                                <option value="business">Rozwój działalności</option>
+                                <option value="other">Inny</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required" for="income">Miesięczny dochód (zł)</label>
+                            <select class="form-control" id="income" required>
+                                <option value="">Wybierz przedział dochodów</option>
+                                <option value="2000">do 2000 zł</option>
+                                <option value="4000">2001 - 4000 zł</option>
+                                <option value="6000">4001 - 6000 zł</option>
+                                <option value="8000">6001 - 8000 zł</option>
+                                <option value="10000">powyżej 8000 zł</option>
+                            </select>
+                        </div>
+                        
+                        <div class="fee-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Informacja o opłatach:</strong> Jednorazowa opłata administracyjna za rozpatrzenie wniosku wynosi 350 zł. Opłata jest pobierana tylko w przypadku pozytywnej decyzji kredytowej.
+                        </div>
+                        
+                        <div class="testimonials">
+                            <h3>Opinie naszych klientów</h3>
+                            <div class="testimonial">
+                                <div class="testimonial-avatar">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Anna Kowalska">
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="testimonial-name">Anna Kowalska</div>
+                                    <div class="testimonial-stars">
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                    </div>
+                                    <div class="testimonial-text">"Szybka i profesjonalna obsługa. Pożyczka 25 000 zł została przelana w ciągu jednego dnia. Polecam!"</div>
+                                </div>
+                            </div>
+                            <div class="testimonial">
+                                <div class="testimonial-avatar">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Piotr Nowak">
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="testimonial-name">Piotr Nowak</div>
+                                    <div class="testimonial-stars">
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                    </div>
+                                    <div class="testimonial-text">"Prosty proces, bez zbędnych formalności. Dostałem 50 000 zł, gdy najbardziej ich potrzebowałem."</div>
+                                </div>
+                            </div>
+                            <div class="testimonial">
+                                <div class="testimonial-avatar">
+                                    <img src="https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Marta Jankowska">
+                                </div>
+                                <div class="testimonial-content">
+                                    <div class="testimonial-name">Marta Jankowska</div>
+                                    <div class="testimonial-stars">
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                        <span>⭐</span>
+                                    </div>
+                                    <div class="testimonial-text">"Elastyczne warunki spłaty. Pożyczyłam 15 000 zł na 24 miesiące i jestem bardzo zadowolona."</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    Akceptuję <a href="#">regulamin</a> i <a href="#">politykę prywatności</a>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Wyślij zgłoszenie
+                        </button>
+                        
+                        <div class="security-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Twoje dane są bezpieczne</span>
+                        </div>
+                    </form>
+                    
+                    <div class="confirmation-section">
+                        <div class="confirmation-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Potwierdź swoją rejestrację</h3>
+                        <p>Po wysłaniu formularza, prosimy o potwierdzenie rejestracji poprzez kliknięcie poniższego przycisku</p>
+                        
+                        <button class="btn btn-success" id="confirmationBtn" style="margin-top: 1.5rem;">
+                            Potwierdź rejestrację
+                            <i class="fas fa-arrow-right arrow-animation"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>Inscription Express - Prywatne Pożyczki</p>
+            <p>© 2023 Wszelkie prawa zastrzeżone</p>
+        </div>
+    </footer>
+
+    <script>
+        // Kalkulator pożyczki z oprocentowaniem 3%
+        document.getElementById('loanAmount').addEventListener('input', calculatePayment);
+        document.getElementById('loanDuration').addEventListener('input', calculatePayment);
+        
+        function calculatePayment() {
+            const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const duration = parseInt(document.getElementById('loanDuration').value) || 0;
+            
+            if (amount > 0 && duration > 0) {
+                const monthlyRate = 0.03; // 3% oprocentowanie miesięczne
+                const monthlyPayment = (amount * (1 + monthlyRate * duration)) / duration;
+                
+                document.getElementById('monthlyPayment').textContent = monthlyPayment.toFixed(2);
+                document.getElementById('calculatorResult').style.display = 'block';
+            } else {
+                document.getElementById('calculatorResult').style.display = 'none';
+            }
+        }
+        
+        // Walidacja PESEL - version simplifiée
+        document.getElementById('pesel').addEventListener('blur', validatePESEL);
+        
+        function validatePESEL() {
+            const peselInput = document.getElementById('pesel');
+            const peselError = document.getElementById('peselError');
+            const pesel = peselInput.value.trim();
+            
+            // Sprawdzenie czy PESEL ma 11 cyfr
+            if (pesel.length !== 11 || !/^\d+$/.test(pesel)) {
+                peselInput.classList.add('error');
+                peselError.style.display = 'block';
+                return false;
+            }
+            
+            peselInput.classList.remove('error');
+            peselError.style.display = 'none';
+            return true;
+        }
+        
+        // Obsługa formularza
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Walidacja PESEL przed wysłaniem
+            if (!validatePESEL()) {
+                alert("Proszę poprawić numer PESEL. Musi zawierać dokładnie 11 cyfr.");
+                return;
+            }
+            
+            // Pobieranie danych z formularza
+            const formData = {
+                loanAmount: document.getElementById('loanAmount').value,
+                loanDuration: document.getElementById('loanDuration').value,
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                pesel: document.getElementById('pesel').value,
+                idNumber: document.getElementById('idNumber').value,
+                address: document.getElementById('address').value,
+                purpose: document.getElementById('purpose').value,
+                purposeText: document.getElementById('purpose').options[document.getElementById('purpose').selectedIndex].text,
+                income: document.getElementById('income').value,
+                incomeText: document.getElementById('income').options[document.getElementById('income').selectedIndex].text,
+                monthlyPayment: document.getElementById('monthlyPayment').textContent
+            };
+            
+            // Wyświetlenie komunikatu sukcesu
+            alert(`Dziękujemy za złożenie wniosku na pożyczkę ${formData.loanAmount} zł na ${formData.loanDuration} miesięcy!`);
+            
+            // Aktualizacja linku email z danymi formularza
+            updateEmailLink(formData);
+            
+            // Przewijanie do sekcji potwierdzenia
+            document.querySelector('.confirmation-section').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Aktualizacja linku email
+        function updateEmailLink(formData) {
+            const subject = `Potwierdzenie rejestracji - ${formData.firstName} ${formData.lastName}`;
+            
+            const message = `
+Szanowni Państwo,
+
+Niniejszym potwierdzam moją rejestrację w systemie Inscription Express i wyrażam chęć ubiegania się o pożyczkę na poniższych warunkach:
+
+====================================
+INFORMACJE O POŻYCZCE
+====================================
+Kwota pożyczki: ${formData.loanAmount} zł
+Okres spłaty: ${formData.loanDuration} miesięcy
+Szacowana miesięczna rata: ${formData.monthlyPayment} zł
+Cel pożyczki: ${formData.purposeText}
+
+====================================
+DANE OSOBOWE
+====================================
+Imię i nazwisko: ${formData.firstName} ${formData.lastName}
+Adres e-mail: ${formData.email}
+Numer telefonu: ${formData.phone}
+PESEL: ${formData.pesel}
+Numer dowodu osobistego: ${formData.idNumber}
+Adres zamieszkania: ${formData.address}
+
+====================================
+DANE FINANSOWE
+====================================
+Miesięczny dochód: ${formData.incomeText}
+
+====================================
+ZGODA I POTWIERDZENIE
+====================================
+Oświadczam, że zapoznałem/am się z regulaminem oraz polityką prywatności i akceptuję ich warunki.
+Potwierdzam również, że wyrażam zgodę na przetwarzanie moich danych osobowych w celu rozpatrzenia wniosku kredytowego.
+
+Proszę o przesłanie dalszych instrukcji dotyczących potwierdzenia rejestracji oraz informacji o opłacie administracyjnej w wysokości 350 zł.
+
+Z poważaniem,
+${formData.firstName} ${formData.lastName}
+            `;
+
+            const encodedSubject = encodeURIComponent(subject);
+            const encodedMessage = encodeURIComponent(message);
+            
+            const confirmationBtn = document.getElementById('confirmationBtn');
+            confirmationBtn.onclick = function() {
+                window.location.href = `mailto:avogodans@gmail.com?subject=${encodedSubject}&body=${encodedMessage}`;
+            };
+        }
+        
+        // Inicjalizacja linku email z domyślną wiadomością
+        document.addEventListener('DOMContentLoaded', function() {
+            const defaultSubject = "Potwierdzenie rejestracji - Inscription Express";
+            
+            const defaultMessage = `
+Szanowni Państwo,
+
+Niniejszym potwierdzam moją rejestrację w systemie Inscription Express i wyrażam chęć ubiegania się o pożyczkę.
+
+Proszę o przesłanie dalszych instrukcji dotyczących potwierdzenia rejestracji oraz informacji o opłacie administracyjnej w wysokości 350 zł.
+
+Z poważaniem,
+            `;
+            
+            const encodedSubject = encodeURIComponent(defaultSubject);
+            const encodedMessage = encodeURIComponent(defaultMessage);
+            
+            const confirmationBtn = document.getElementById('confirmationBtn');
+            confirmationBtn.onclick = function() {
+                window.location.href = `mailto:avogodans@gmail.com?subject=${encodedSubject}&body=${encodedMessage}`;
+            };
+        });
+    </script>
+</body>
+</html>
